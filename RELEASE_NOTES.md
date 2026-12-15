@@ -1,5 +1,7 @@
-**Download:** Windows: `StayHub-Setup-…exe`. Mac with Apple chip (M1, M2, M3, M4): `StayHub-…-arm64.dmg`. Older Intel Mac: `StayHub-…-x64.dmg`.
+StayHub 1.4.1
 
-New in this version: guest flags (Watch, Caution, Do not rent), dropdown lists with ready values, more details for suppliers, guests, staff and partners, "Business by supplier" report, a cleaner Airbnb links page, a WhatsApp help tab, business logo on receipts, separate JazzCash and Easypaisa accounts, activation keys and automatic updates on Windows.
-
-Your data is kept when you update, and StayHub makes a backup first.
+- "Help" button is now plain and always the last button on each screen.
+- Clear messages instead of technical errors (for example when the computer code is pasted instead of the activation key).
+- No more duplicate cleaning tasks when the same apartment is checked out twice.
+- Totals show the currency, words like "1 apartment / 3 apartments" read properly, bills due today say "Due today".
+- Direct download links for Windows, Mac (Apple chip) and Mac (Intel).

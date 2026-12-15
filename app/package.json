@@ -1,7 +1,7 @@
 {
   "name": "stayhub",
   "productName": "StayHub",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "StayHub: run your Airbnb apartments",
   "author": "StayHub",
   "main": "dist/app/main.js",
