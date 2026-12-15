@@ -1,9 +1,10 @@
 # Makes the StayHub installers for Windows and Mac and publishes them on the Releases page.
-# Runs when a version tag like v1.4.0 is pushed. Free on GitHub for public repositories.
+# Runs when app/package.json gets a new version on main, or from the Actions tab. Free for public repositories.
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['app/package.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,8 +17,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "StayHub ${TAG#v}" --notes-file RELEASE_NOTES.md
+          TAG="v$(node -p "require('./app/package.json').version")"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "StayHub ${TAG#v}" --notes-file RELEASE_NOTES.md
   build:
     needs: create
     strategy:
@@ -50,4 +51,5 @@ jobs:
           cd release
           shopt -s nullglob
           files=(*.exe *.dmg *.blockmap latest*.yml)
-          gh release upload "${GITHUB_REF_NAME}" "${files[@]}" --clobber --repo "${GITHUB_REPOSITORY}"
+          TAG="v$(node -p "require('../package.json').version")"
+          gh release upload "$TAG" "${files[@]}" --clobber --repo "${GITHUB_REPOSITORY}"
