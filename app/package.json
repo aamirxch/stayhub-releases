@@ -1,0 +1,88 @@
+{
+  "name": "stayhub",
+  "productName": "StayHub",
+  "version": "1.4.0",
+  "description": "StayHub: run your Airbnb apartments",
+  "author": "StayHub",
+  "main": "dist/app/main.js",
+  "private": true,
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.stayhub.desktop",
+    "productName": "StayHub",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/app/**",
+      "package.json",
+      "node_modules/better-sqlite3/package.json",
+      "node_modules/better-sqlite3/lib/**",
+      "node_modules/better-sqlite3/prebuilds/**"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/web",
+        "to": "web"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "StayHub",
+      "artifactName": "StayHub-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "artifactName": "StayHub-${version}-${arch}.${ext}",
+      "identity": "-"
+    },
+    "npmRebuild": false,
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "aamirxch",
+        "repo": "stayhub-releases",
+        "releaseType": "release"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": true
+    }
+  }
+}
