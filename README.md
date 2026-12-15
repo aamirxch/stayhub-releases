@@ -4,19 +4,19 @@ StayHub runs Airbnb apartments: bookings, guests, cleaning, stock, money, partne
 
 ## Download
 
-Go to **[the latest release](https://github.com/aamirxch/stayhub-releases/releases/latest)** and pick your file under **Assets**:
+Click your computer to download the newest version:
 
-| Computer | File |
+| Computer | Download |
 |---|---|
-| Windows | `StayHub-Setup-<version>.exe` |
-| Mac with Apple chip (M1, M2, M3, M4) | `StayHub-<version>-arm64.dmg` |
-| Older Mac with Intel chip | `StayHub-<version>-x64.dmg` |
+| Windows | [StayHub for Windows](https://github.com/aamirxch/stayhub-releases/releases/latest/download/StayHub-Windows.exe) |
+| Mac with Apple chip (M1, M2, M3, M4) | [StayHub for Mac, Apple chip](https://github.com/aamirxch/stayhub-releases/releases/latest/download/StayHub-Mac-AppleChip.dmg) |
+| Older Mac with Intel chip | [StayHub for Mac, Intel](https://github.com/aamirxch/stayhub-releases/releases/latest/download/StayHub-Mac-Intel.dmg) |
 
 Not sure which Mac? Apple menu, **About This Mac**: "Chip: Apple M…" means Apple chip.
 
 ## Install on Windows
 
-1. Run `StayHub-Setup-….exe`. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
+1. Run `StayHub-Windows.exe`. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 2. Follow the steps. StayHub opens by itself.
 
 New versions download and install by themselves.
